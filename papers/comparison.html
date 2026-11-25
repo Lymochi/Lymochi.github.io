@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三篇图像压缩论文 · 横向对比</title>
+<style>
+:root{
+  --navy:#12233f; --navy2:#1b3357; --paper:#faf7f0; --ink:#1e232b; --muted:#6b7280;
+  --rule:#ddd5c7; --card:#fffdf8; --anno:#f4f1e8;
+  --y:#ffe89a; --r:#ffc9c4; --b:#bfe0f7; --g:#c9ecc9; --p:#e2d3f7;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Lora",Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif;
+  font-size:16px;line-height:1.72;-webkit-font-smoothing:antialiased}
+a{color:var(--navy2)}
+header.top{background:var(--navy);color:#f3efe6;padding:26px 28px 22px}
+.top .kicker{font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;font-size:12px;
+  letter-spacing:.18em;text-transform:uppercase;color:#b9c6d8;margin-bottom:10px}
+.top h1{margin:0 0 6px;font-size:30px;line-height:1.3;font-weight:700;letter-spacing:.01em}
+.top .sub{font-family:"IBM Plex Sans","Noto Sans SC",system-ui,sans-serif;font-size:13.5px;color:#cbd5e3}
+.top .meta{font-family:"IBM Plex Sans","Noto Sans SC",system-ui,sans-serif;font-size:12.5px;
+  color:#a9b8cc;margin-top:10px;line-height:1.7}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;
+  font-family:"IBM Plex Sans","Noto Sans SC",system-ui,sans-serif;font-size:12px;color:#dfe6f0}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;
+  vertical-align:-2px;border:1px solid rgba(0,0,0,.12)}
+nav.toc{position:sticky;top:0;z-index:40;background:#f3eee2;border-bottom:1px solid var(--rule);
+  padding:8px 22px;overflow-x:auto;white-space:nowrap;
+  font-family:"IBM Plex Sans","Noto Sans SC",system-ui,sans-serif;font-size:12.5px}
+nav.toc a{display:inline-block;padding:4px 9px;margin:2px 2px;border-radius:14px;
+  color:#43506a;text-decoration:none;border:1px solid transparent}
+nav.toc a:hover{background:#e6dfd0}
+nav.toc a.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+main{max-width:1220px;margin:0 auto;padding:26px 22px 60px}
+section.chapter{margin:34px 0 10px}
+h2.sec{font-size:21px;line-height:1.4;margin:0 0 4px;color:var(--navy);
+  border-left:5px solid var(--navy);padding-left:12px;scroll-margin-top:64px}
+h2.sec .zh{display:block;font-size:14px;color:var(--muted);font-weight:400;margin-top:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 322px;gap:26px;
+  padding:14px 0;border-bottom:1px solid #e8e1d4}
+.row:last-child{border-bottom:none}
+.left{min-width:0}
+.en{font-size:15.6px;line-height:1.78;margin:0 0 10px;text-align:justify;hyphens:auto}
+.zh{font-family:"Noto Serif SC","Songti SC","Noto Serif CJK SC",serif;
+  font-size:15.2px;line-height:1.95;color:#2b2f36;background:#f6f1e5;
+  border-left:3px solid #c9b892;padding:10px 14px;margin:0;text-align:justify}
+.zh p{margin:0 0 8px}
+.zh p:last-child{margin-bottom:0}
+mark{background:transparent;padding:0 1px;border-radius:2px;box-decoration-break:clone}
+mark.y{background:linear-gradient(transparent 52%,var(--y) 52%)}
+mark.r{background:linear-gradient(transparent 52%,var(--r) 52%)}
+mark.b{background:linear-gradient(transparent 52%,var(--b) 52%)}
+mark.g{background:linear-gradient(transparent 52%,var(--g) 52%)}
+mark.p{background:linear-gradient(transparent 52%,var(--p) 52%)}
+.anno{font-family:"IBM Plex Sans","Noto Sans SC",system-ui,sans-serif;font-size:12.4px;
+  line-height:1.66;background:var(--card);border:1px solid #e4dccb;border-radius:8px;
+  padding:10px 12px;align-self:start;box-shadow:0 1px 0 #efe9dc}
+.anno .f{display:inline-block;background:#e9e2d2;color:#4b4231;border-radius:4px;
+  padding:1px 7px;font-size:11.5px;margin-bottom:6px;letter-spacing:.02em}
+.anno dl{margin:0}
+.anno dt{color:#8a7b5c;font-size:11px;letter-spacing:.06em;margin-top:6px}
+.anno dd{margin:1px 0 0;color:#333}
+figure{margin:12px 0 6px}
+figure img{width:100%;height:auto;display:block;border:1px solid #e0d8c8;background:#fff;
+  border-radius:4px;cursor:zoom-in}
+figure.tall img{width:auto;max-width:100%;max-height:560px;margin:0 auto}
+figcaption{font-family:"IBM Plex Sans","Noto Sans SC",system-ui,sans-serif;font-size:11.8px;
+  line-height:1.6;color:#5a5f68;margin-top:6px}
+figcaption .cen{color:#333;display:block;margin-top:2px}
+figcaption .read{color:#7a6a4a;display:block;margin-top:3px}
+.tblwrap{overflow-x:auto;margin:12px 0 6px;border:1px solid #ded6c6;background:#fff}
+table.data{border-collapse:collapse;width:100%;font-family:"IBM Plex Sans","Noto Sans SC",system-ui,sans-serif;
+  font-size:12.2px;line-height:1.45}
+table.data th,table.data td{border:1px solid #e3dccd;padding:5px 8px;white-space:nowrap;vertical-align:middle}
+table.data th{background:#f1ebdd;font-weight:600;color:#3b3527}
+table.data td:first-child,table.data th:first-child{width:1%;text-align:left}
+table.data td.l,table.data th.l{text-align:left}
+table.data td.c,table.data th.c{text-align:center}
+table.data td.r,table.data th.r{text-align:right;font-variant-numeric:tabular-nums}
+table.card{white-space:normal;font-size:12.4px}
+table.card td,table.card th{white-space:normal;text-align:left}
+.tcap{font-family:"IBM Plex Sans","Noto Sans SC",system-ui,sans-serif;font-size:11.8px;
+  line-height:1.6;color:#5a5f68;margin:0 0 4px}
+.tcap b{color:#333}
+.tcap .zh{background:none;border:none;padding:0;font-size:11.8px;color:#5a5f68;margin-top:2px}
+.eq{font-family:"Cambria Math","Latin Modern Math",Georgia,serif;background:#f7f4ec;
+  border:1px dashed #d8cfba;padding:8px 12px;margin:8px 0;overflow-x:auto;font-size:14.5px}
+.eq .no{float:right;color:#8a8375;font-size:12px}
+.paperend{max-width:1220px;margin:0 auto;padding:0 22px 40px}
+details.appendix{border:1px solid #ded6c6;border-radius:8px;background:#fbf8f1;padding:10px 16px;margin:18px 0}
+details.appendix summary{cursor:pointer;font-family:"IBM Plex Sans","Noto Sans SC",system-ui,sans-serif;
+  font-size:13.5px;color:var(--navy);font-weight:600}
+details.appendix .inner{padding-top:8px}
+.evalcard{margin:36px 0 0;border:1px solid #d8cfba;border-radius:10px;overflow:hidden;background:#fffdf7}
+.evalcard h3{margin:0;background:var(--navy);color:#fff;font-size:15px;padding:10px 16px;
+  font-family:"IBM Plex Sans","Noto Sans SC",system-ui,sans-serif;letter-spacing:.04em}
+.evalcard table{width:100%;border-collapse:collapse;font-family:"IBM Plex Sans","Noto Sans SC",system-ui,sans-serif;font-size:13px}
+.evalcard th,.evalcard td{border-bottom:1px solid #eee5d3;padding:9px 14px;vertical-align:top;text-align:left}
+.evalcard th{width:150px;background:#f6f0e2;color:#4a4130;font-weight:600;white-space:nowrap}
+.skeleton{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0 4px}
+.skeleton div{background:#f3eee2;border:1px solid #e0d8c6;border-radius:6px;padding:8px 10px;font-size:12px;
+  font-family:"IBM Plex Sans","Noto Sans SC",system-ui,sans-serif}
+.skeleton b{display:block;color:#8a7b5c;font-size:11px;margin-bottom:3px}
+footer.pagefoot{border-top:1px solid var(--rule);margin-top:34px;padding:16px 22px 30px;
+  font-family:"IBM Plex Sans","Noto Sans SC",system-ui,sans-serif;font-size:11.6px;color:#6f6a5e;line-height:1.8}
+footer.pagefoot a{color:#43506a}
+.lightbox{position:fixed;inset:0;background:rgba(10,15,25,.92);display:none;align-items:center;
+  justify-content:center;z-index:100;padding:20px;cursor:zoom-out}
+.lightbox img{max-width:96vw;max-height:92vh;background:#fff}
+.lightbox.on{display:flex}
+@media(max-width:940px){
+  .row{grid-template-columns:1fr;gap:10px}
+  .anno{order:3}
+  header.top h1{font-size:23px}
+  .skeleton{grid-template-columns:1fr 1fr}
+  .top{padding:20px 18px}
+}
+@media(max-width:520px){
+  body{font-size:15px}
+  main{padding:18px 14px 40px}
+  .en{font-size:14.6px}
+  .zh{font-size:14.4px}
+  figure.tall img{max-height:420px}
+  .skeleton{grid-template-columns:1fr}
+}
+@media print{
+  nav.toc,.lightbox{display:none}
+  .row{grid-template-columns:1fr 300px;page-break-inside:avoid}
+  header.top{background:#fff;color:#000}
+}
+
+.cmpwrap{overflow-x:auto;border:1px solid #ded6c6;background:#fff}
+table.cmp{border-collapse:collapse;width:100%;font-family:"IBM Plex Sans","Noto Sans SC",system-ui,sans-serif;font-size:13px;line-height:1.7}
+table.cmp th,table.cmp td{border:1px solid #e3dccd;padding:10px 12px;vertical-align:top;text-align:left}
+table.cmp thead th{background:#12233f;color:#fff;font-size:13.5px;white-space:nowrap}
+table.cmp tbody th{background:#f4eee0;color:#4a4130;width:118px;white-space:nowrap}
+table.cmp td{min-width:280px}
+.roomback{display:inline-block;margin-top:18px;font-size:11.5px;letter-spacing:.12em;color:#c8a86b;text-decoration:none;border-bottom:1px solid #c8a86b55;padding-bottom:2px;font-weight:600}.roomback:hover{color:#f0dfb8;border-bottom-color:#f0dfb8}
+</style></head><body>
+<header class="top"><div class="kicker">论文阅读 · 学术论证分析</div>
+<h1>三篇神经图像压缩论文 · 横向对比</h1>
+<div class="sub">AEIC / PICO / PerQ：同一把尺子下的问题、机制与证据</div>
+<div class="meta">对比维度取自三份 HTML 的固定评估卡；正文与批注见各篇单页。</div><a class="roomback" href="index.html">← 返回精读室</a>
+</header>
+<main>
+<div style="margin:6px 0 18px;font-family:'IBM Plex Sans','Noto Sans SC',system-ui,sans-serif;font-size:13.5px">
+<a href="AEIC.html">AEIC 批注</a>　·　<a href="PICO.html">PICO 批注</a>　·　<a href="PerQ.html">PerQ 批注</a></div>
+<div class="cmpwrap"><table class="cmp">
+<thead><tr><th>维度</th><th>AEIC</th><th>PICO</th><th>PerQ</th></tr></thead>
+<tbody><tr><th>论文 / 出处</th><td>Ultra-Low Bitrate Perceptual Image Compression with Shallow Encoder<br>CVPR 2026, pp. 12118–12128</td><td>What Matters in Practical Learned Image Compression<br>CVPR 2026, pp. 12095–12105</td><td>PerQ: Inverse Generative Modeling for Neural Image Compression via Quantization Error Compensation<br>arXiv:2610.27374v1</td></tr><tr><th>一句话主张</th><td>0.94M 参数的浅层编码器加一步扩散解码器，在 0.005–0.035 bpp 取得最优感知指标，1080P 编码达 35.8 FPS。</td><td>以系统性消融加端上 NAS 同时优化感知质量与时延，PICO 相对 AV1/VVC/JPEG-AI 省 2.3–3× 码率，iPhone 上解码 150 ms。</td><td>把感知重建约束在量化单元内，用冻结主干加小补偿器兼得感知质量与像素保真</td></tr><tr><th>研究问题</th><td>超低码率方法普遍先用 VAE 或分词器把图像压进生成式潜空间，再叠加一个潜空间变换编码器，多编码器结构使编码端算力与显存需求远超边缘发送端的能力。</td><td>学习式编解码要同时做到感知好、端上快、跨平台可解码；现有感知方法要么依赖重型架构、自回归熵模型或测试时优化，要么只优化 PSNR/SSIM。</td><td>低码率下失真最优编解码器重建模糊，生成式编解码器保真度塌陷且需逐码率单独建模，三者难以兼得。</td></tr><tr><th>核心思路</th><td>码率越低，潜变量方差越小、可表示范围越窄，因此编码器可以被压到极浅；损失的容量由一步扩散解码器和双侧特征蒸馏补回。</td><td>感知质量与运行时可以拆成一组可逐项消融的设计选择，再在给定端上时延预算内用 NAS 选主干，就能同时拿到两者。</td><td>量化单元是产生同一传输符号的潜变量集合，其像素空间半径由量化步长线性决定；因此在冻结主干上做单元内的有界补偿，就能在不改比特流的前提下兼顾保真与感知。</td></tr><tr><th>关键机制</th><td>浅层 StarNet 编码器（0.94M）+ 一步 SD-Turbo 扩散解码；双侧特征蒸馏把 AEIC-ME 的知识迁到浅层变体；32× 空间压缩 + 四叉树熵模型。</td><td>把感知质量与端上时延拆成可消融的设计选择：ConvScale 学习缩放、Haar 重采样零开销、one-shot 上下文、学习量化宽度、文本/接缝专项损失；再用 NAS 在时延约束下选主干。</td><td>量化单元内的有界支撑建模：冻结主干 + 码率条件化流匹配补偿器，把重建约束在传输符号对应的单元内，不改比特流。</td></tr><tr><th>评测设置</th><td>CLIC 2020、DIV2K；LPIPS / DISTS / FID / KID；0.005–0.035 bpp；4090D 与 1080Ti 时延。</td><td>CLIC 2020 Test（428 图）、Kodak、DIV2K；CMMD / FID / LPIPS + 74,925 次主观成对比较；iPhone 16/17 Pro。</td><td>Kodak、CLIC2020-test；PSNR / LPIPS / KID / FID；0.010–0.875 bpp；单卡 4090 推理。</td></tr><tr><th>最强处</th><td><b>（视角）</b>把“码率—潜变量方差—编码器复杂度”串成一条可检验的链：先用 O(M)=O(2^R) 给离散情形，再用高斯微分熵 h(z)=½log(2πeσ²) 过渡到连续情形，最后用图 3(b)(c) 的方差曲线落地。同一 StarNet 主干只改深度就造出 ME/SE 两个受控对照，使“浅层是否够用”成为可证伪的问题。</td><td><b>（工程）</b>把“感知—时延”做成可搜索的工程问题：scale decoder 单独拆出并放到 CPU 上按 IEEE 浮点标准跑以保证跨端逐比特一致，one-shot 上下文把 AR 迭代留在加速器上，Haar 重采样以零额外算力换容量，最后用 kMACs→实测时延→部分训练三级过滤把 1.4M 候选压到 20 个真训。</td><td><b>（视角）</b>把量化误差从“要恢复的目标”改写为“可采样的设计域”，并用传输界把子单元宽度与像素空间半径连起来，使补偿幅度成为可解释的旋钮（表 3 的单调趋势即由此而来）。</td></tr><tr><th>最弱处</th><td><b>（记账）</b>省下的只是编码端：表 3 中 AEIC-SE 解码为 913.66M 参数、2762.22K MACs，是编码的 60 倍；表 2 只报时延不报显存与能耗。摘要与引言统一写“35.8 FPS”，但该数字只对应 4090D，1080Ti 上仅 9.1 FPS（表 2 括号内），跨硬件口径被抹平。</td><td><b>（记账）</b>硬件口径前后不一：NAS 的时延预算是 iPhone 16 Pro 上单 tile 100 ms（图 5 亦为 16 Pro），摘要与图 1 却换成 iPhone 17 Pro Max 的 230/150 ms；基线时延取自各自论文或仓库，只有 PICO 用自家编译优化实测，跨设备、跨实现不可直接相减。</td><td><b>（记账）</b>3100 万参数、4 步欧拉的补偿器把解码从 46 抬到 86 ms/Mp、362 抬到 702 kMACs/px，但全文未把这份成本与感知增益归一化，也未拆分补偿器在时延中的占比；而 18.1M 版本几乎不掉点，默认容量的必要性因此没有被论证。</td></tr><tr><th>证据强度</th><td>4 / 5 —— 同解码器、只换编码器深度的对照设计与三张复杂度表互相咬合，结论可复算；但感知优势只以曲线目测呈现，无置信区间、无用户研究，且“实时”依赖高端 GPU。</td><td>4 / 5 —— 消融覆盖面与工程细节罕见地完整，主观研究规模（74,925 次比较、610 名评审）在同类论文中少见；扣分在私有训练集、硬件口径混用与表 1 内部自相矛盾。</td><td>3 / 5 —— 视角清晰、跨主干与消融扎实，但感知上限、复杂度记账与“首个”声明都超出证据能支撑的范围。</td></tr><tr><th>可复现性</th><td>代码开源（github.com/LuizScarlet/AEIC）；训练细节给到迭代数、patch 尺寸、batch、LoRA rank=32、{β1,β2}={0.5,0.001}，但 λ、γ、α 的具体取值与 DINOv3 判别器配置均推给补充材料；方法依赖 SD-Turbo 与 DINOv3 两个外部大模型。</td><td>未开源；训练集为约 90k 私有图像 + 2.3k 文本图 + 28k 公开数据，损失权重 w1–w5、NAS 搜索空间与附录 B–H 的实现细节均不在正文，外部无法复现。</td><td>项目页与代码公开；主干/补偿器超参、λ 范围、损失权重、4 步欧拉与 31.0M 参数均给出。但需从头重训主干 100 万步、补偿器 20 万步，并复现 DCVC-RT、ELIC、MLIC++ 三套实现；单卡 4090 只覆盖推理。</td></tr><tr><th>适用边界</th><td>目标码率高于约 0.05 bpp 时潜变量方差回升，浅层编码器的容量假设失效；解码端必须能跑约 914M 参数的一步扩散，因此只适用于“弱发送端、强接收端”的非对称链路，不适合双向或端上解码场景。</td><td>结论绑定在 12MP 静态图、Apple 端侧加速器与约 0.1–0.5 bpp 区间；需要严格 PSNR、近无损、或解码端无神经加速器的场景不适用；私有数据也让“通用图像”这一前提无法被外部检验。</td><td>需要改动比特流或熵模型来换取增益、要求极低解码时延、或主干在低码率已丢弃细节（信息瓶颈）时，单元内补偿没有余量；高码率下 m 受限，收益也趋近饱和。</td></tr><tr><th>本篇特有维度</th><td><b>非对称记账</b>：全文以编码复杂度为卖点，但表 3 显示解码 MACs 是编码的 60 倍（2762.22 对 46.02），“实时”只在编码侧成立，摘要未点明这一非对称代价。<br><b>指标口径混用</b>：图 1(c) 的“bits saving”用 DISTS 等质量点换算，正文主结果用 FID/KID/LPIPS/DISTS 四条曲线，而“over 20% bitrate savings”未说明按哪条曲线、哪个质量锚点计算。</td><td><b>硬件口径漂移</b>：NAS 目标写作 iPhone 16 Pro 上 12MP 图 100 ms（图 5 明说“单个 512×512 tile”的解码时间），摘要与图 1 却用 iPhone 17 Pro Max 的 230 ms 编码、150 ms 解码；两代机型与“单 tile/整图”两种口径混用，150 ms 还大于 100 ms 的预算。<br><b>表 1 自相矛盾</b>：checkerboard 的 BD-rate 为 14.67%，比“完全去掉 one-shot 上下文”的 10.28% 还差，正文却称 “Spatial AR strategies such as 2×2 grids or checkerboards deliver large improvements”，且未解释这一反常。</td><td><b>理论—实现落差</b>：附录 A 的分布结论建立在整单元 C(ŷ,q) 上，实现只开放 ±m/2 子单元（m=0.1），两者的支撑差正是表 3 中 unbounded 与默认设置之差。<br><b>指标口径</b>：PSNR 在 RGB 空间计算而 VTM 锚点通常按 Y 通道；Kodak 仅 24 图、切块后 192 个样本，FID/KID 的小样本方差未报告。</td></tr></tbody></table></div>
+<div class="evalcard" style="margin-top:24px"><h3>怎么用这张表</h3>
+<table>
+<tr><th>横向读法</th><td>三篇都在回答“感知质量与实用约束如何兼得”，但切面不同：AEIC 压编码端算力，PICO 压端到端时延与工程一致性，PerQ 压生成式重建的保真边界。比较时先看各自的“约束”是什么，再看证据是否只在自家约束下成立。</td></tr>
+<tr><th>共同盲点</th><td>三篇的感知收益都主要靠自选指标与曲线呈现；AEIC、PICO 无置信区间/用户研究（PICO 有主观研究但为自建平台），PerQ 的 Kodak 样本仅 24 图。跨论文的 BD-rate 数字不可直接相加。</td></tr>
+<tr><th>术语口径</th><td>rate-distortion-perception = 率-失真-感知；bpp、BD-rate 保留英文；perceptual quality = 感知质量；bitrate = 码率。</td></tr>
+</table></div>
+</main>
+<footer class="pagefoot">数据来源：AEIC.pdf / PICO.pdf / PerQ.pdf；覆盖范围见各单页页脚；本页仅含对比表，不复制正文。</footer>
+</body></html>
