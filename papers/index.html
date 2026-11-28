@@ -1,3 +1,267 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>七篇图像压缩论文精读 · 附八篇双栏批注</title><style>
-:root{--ink:#23323c;--muted:#69747a;--accent:#19636a;--size:18px}*{box-sizing:border-box}html{scroll-padding-top:85px;scroll-behavior:smooth}body{margin:0;background:#f7f6f2;color:var(--ink);font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;line-height:1.75}.toolbar{position:sticky;top:0;z-index:20;background:#f7f6f2f5;border-bottom:1px solid #ddd;padding:10px 24px;display:flex;justify-content:space-between;align-items:center;gap:15px}.brand{font-size:12px;font-weight:750;letter-spacing:.1em;color:var(--accent);text-decoration:none}.controls{display:flex;gap:6px;flex-wrap:wrap}button,select{border:1px solid #ccd5d2;border-radius:5px;background:white;padding:6px 10px;color:var(--ink);font-size:13px;cursor:pointer}.shell{max-width:1240px;padding:32px 28px 90px;margin:auto;display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px}aside{position:sticky;top:88px;height:calc(100vh - 110px);overflow:auto;font-size:13px;padding-right:10px}aside a{display:block;text-decoration:none;color:var(--muted);padding:5px 0;line-height:1.5}aside a:hover{color:var(--accent)}.hero{padding:25px 0 30px;border-bottom:2px solid var(--ink)}.eyebrow{font-size:12px;letter-spacing:.1em;font-weight:700;color:var(--accent)}h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,4vw,47px);font-weight:500;line-height:1.2;margin:18px 0}h2{font-size:24px;line-height:1.4;margin:38px 0 18px}h3{font-size:18px;color:var(--accent);margin:24px 0 7px}.subtitle{font-size:21px}.meta,.note{font-size:13px;color:var(--muted)}.lead{font-size:18px;margin:24px 0 0}.guide{background:#eaf0ee;border-radius:8px;padding:27px 32px;margin-top:30px}.guide h2{margin:4px 0 15px}.guide p{font-size:16px;margin:6px 0 16px}.paper{background:#fff;border:1px solid #e0e3de;border-radius:6px;padding:32px 36px;margin-top:24px}.page-label{font-size:12px;color:var(--accent);display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid #dce2de;padding-bottom:12px;margin-bottom:28px}.page-label a,a{color:var(--accent)}.pair{margin-bottom:23px}.en{font-family:"Times New Roman",Times,serif;font-size:calc(var(--size) + 1px);line-height:1.55;margin:0 0 9px;overflow-wrap:anywhere}.zh{font-size:var(--size);line-height:1.8;background:#f1f2f3;border-radius:4px;padding:11px 15px;margin:0;overflow-wrap:anywhere}.heading{margin:30px 0 23px}.heading .en{font-weight:700;font-size:24px}.heading .zh{font-weight:600;font-size:20px}.caption{padding-left:14px;border-left:3px solid #b8ceca}.caption .en{font-size:17px}.caption .zh{font-size:16px}.equation{padding:12px;border:1px solid #e1e6e2;border-radius:5px;margin:22px 0}.equation img{display:block;max-width:100%;height:auto;margin:auto}.equation figcaption{font-size:11px;color:var(--muted);margin-top:8px}.source{margin-top:28px;padding-top:15px;border-top:1px dashed #bac8c2}.source summary{cursor:pointer;font-size:14px;color:var(--accent)}.source img{display:block;width:100%;height:auto;margin-top:16px}.only-en .zh{display:none}.only-zh .en{display:none}.footer{font-size:13px;color:var(--muted);padding-top:30px}.cover{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:white;border:1px solid #dce3df;border-radius:7px;padding:24px;text-decoration:none;color:inherit}.card:hover{border-color:var(--accent)}.card h2{margin:8px 0;font-size:24px}.card p{font-size:15px;color:var(--muted)}@media(max-width:900px){.shell{display:block;padding:14px 14px 60px}aside{display:none}.paper{padding:24px 20px}.guide{padding:22px}.toolbar{padding:9px 14px}.brand{font-size:10px}.cover{grid-template-columns:1fr}h1{font-size:32px}.en{font-size:var(--size)}}@media print{.toolbar,aside,.source{display:none}.shell{display:block;padding:0}.paper{border:0;padding:0}.pair{break-inside:avoid}.guide,body{background:white}.zh{print-color-adjust:exact;background:#eee!important}}
-.shell{display:block;max-width:1100px}.backlink{display:inline-block;margin:26px 0 0;font-size:12px;letter-spacing:.12em;color:var(--accent);text-decoration:none;font-weight:700}.backlink:hover{text-decoration:underline}</style></head><body><main class="shell"><a class="backlink" href="https://www.lymochi.top/">← LYMOCHI 主页</a><header class="hero"><div class="eyebrow">RESEARCH READING ROOM · 07 PAPERS · 08 双栏批注</div><h1>从语义先验到高效扩散压缩</h1><div class="subtitle">七篇论文 · 句子对照 · 方法拆解 · SAEM-ICMH 研究对照</div><p class="lead">建议顺序：OneDC → DiT-IC → TFGC → CADC → StableCodec → CoD → 信息论正则项。</p><p class="note">解压后打开本页。每篇 HTML 均内嵌全部原论文页面，可独立离线阅读。参考文献保留原文，只有上传 PDF 已包含的附录纳入翻译。</p></header><h2>选择一篇开始</h2><div class="cover"><a class="card" href="01_OneDC_NeurIPS2025_arXiv_Study.html"><div class="eyebrow">NeurIPS 2025 · 上传的 arXiv 版本</div><h2>OneDC</h2><p>基于语义蒸馏的单步扩散图像压缩</p><p>超先验语义引导 / 生成词元蒸馏 / 单步扩散</p><span class="meta">30 页原文 · 360 组对照 →</span></a><a class="card" href="02_TFGC_CVPR2026_Study.html"><div class="eyebrow">CVPR 2026 · 上传版本</div><h2>TFGC</h2><p>面向统一人类感知与机器理解的词元流引导压缩框架</p><p>人机双路径 / 可变词元码率 / 语义对齐</p><span class="meta">11 页原文 · 217 组对照 →</span></a><a class="card" href="03_DiT-IC_CVPR2026_Study.html"><div class="eyebrow">CVPR 2026 · 上传版本</div><h2>DiT-IC</h2><p>DiT-IC：用于高效图像压缩的对齐扩散 Transformer</p><p>DiT / 自适应时间步 / 潜变量与条件对齐</p><span class="meta">11 页原文 · 195 组对照 →</span></a><a class="card" href="04_CADC_CVPR2026_Study.html"><div class="eyebrow">CVPR 2026 · 上传版本</div><h2>CADC</h2><p>CADC：内容自适应的扩散生成式图像压缩</p><p>不确定性感知量化 / 信息集中 / 解码端文本条件</p><span class="meta">11 页原文 · 212 组对照 →</span></a><a class="card" href="05_CoD_CVPR2026_Study.html"><div class="eyebrow">CVPR 2026 · 上传版本</div><h2>CoD</h2><p>CoD：面向图像压缩的扩散基础模型</p><p>压缩基础模型 / 修正流统一训练 / 像素与潜空间</p><span class="meta">10 页原文 · 227 组对照 →</span></a><a class="card" href="06_StableCodec_ICCV2025_Study.html"><div class="eyebrow">ICCV 2025 · 上传版本</div><h2>StableCodec</h2><p>StableCodec：面向极低码率图像压缩的单步扩散适配</p><p>SD-Turbo / 双分支编解码 / 隐式码率剪枝</p><span class="meta">11 页原文 · 215 组对照 →</span></a><a class="card" href="07_Information_Theoretic_Regularizer_ICCV2025_Study.html"><div class="eyebrow">ICCV 2025 · 上传版本</div><h2>IT-Regularizer</h2><p>用于有损神经图像压缩的信息论正则项</p><p>条件信源熵 / 量化优化 / 训练期正则化</p><span class="meta">10 页原文 · 227 组对照 →</span></a></div><h2>双栏批注版 · 五篇</h2><p class="note">另一种读法：左栏英文原文与中文逐段对照，右栏按「论点 / 术语 / 证据 / 让步 / 方法」五类逐段批注，每篇末尾附论证结构总览。与上面七篇的句子对照版互为参照。</p><div class="cover"><a class="card" href="12_TiTok_NeurIPS2024_Annotated.html"><div class="eyebrow">NeurIPS 2024 · 双栏批注</div><h2>TiTok</h2><p>一张图只值 32 个 token 的 1D tokenizer</p><p>可学习潜 token / 丢掉 patch 网格 / 重建与生成统一</p><span class="meta">单文件离线 · 左英中对照 + 右逐段批注 →</span></a><a class="card" href="08_One-D-Piece_ICML2025_Annotated.html"><div class="eyebrow">ICML 2025 TokShop · 双栏批注</div><h2>One-D-Piece</h2><p>1D tokenizer 的质量可控压缩</p><p>随机截尾 / 信息向头部集中 / 1–256 长度自由度</p><span class="meta">单文件离线 · 左英中对照 + 右逐段批注 →</span></a><a class="card" href="09_DiT-IC_CVPR2026_Annotated.html"><div class="eyebrow">CVPR 2026 · 双栏批注</div><h2>DiT-IC</h2><p>把多步去噪压成一次前向</p><p>逐像素时间步 / 自蒸馏 / 潜条件对齐</p><span class="meta">单文件离线 · 左英中对照 + 右逐段批注 →</span></a><a class="card" href="10_ARPC_ICLR2026_Annotated.html"><div class="eyebrow">ICLR 2026 · 双栏批注</div><h2>ARPC</h2><p>把「传输前 k 个尺度」读成自回归前缀</p><p>自回归 / 渐进编码 / 超低码率 / 免共享随机性</p><span class="meta">单文件离线 · 左英中对照 + 右逐段批注 →</span></a><a class="card" href="11_TFGC_CVPR2026_Annotated.html"><div class="eyebrow">CVPR 2026 · 双栏批注</div><h2>TFGC</h2><p>人眼与机器共用一条 token 通路</p><p>token flow / 条件高斯补全 / 语义对齐</p><span class="meta">单文件离线 · 左英中对照 + 右逐段批注 →</span></a></div><p class="note">阅读顺序：TiTok（32 个 token 的起点）→ One-D-Piece（质量可控）→ DiT-IC（一步扩散）→ ARPC（自回归渐进）→ TFGC（人机共用）。先扫右栏彩色标记拿论证骨架，再回左栏核对原文与数字；TFGC 与 DiT-IC 在上面另有句子对照版，可两版对读。</p><h2>新到三篇 · 另一套批注模板</h2><p class="note">AEIC / PICO / PerQ 用新版批注模板：顶部章节锚点导航，正文按句中短语上色（论点、概念、证据、让步、方法），三篇互相链接，并由一张横向对比表把码率区间、评测协议与编解码开销对齐。</p><div class="cover"><a class="card" href="AEIC.html"><div class="eyebrow">CVPR 2026 · 新版模板</div><h2>AEIC</h2><p>超低码率感知压缩，把编码器做浅</p><p>浅层编码器 / 0.05 bpp 以下 / 非对称极端压缩</p><span class="meta">左英中对照 · 章节目录 + 五色批注 →</span></a><a class="card" href="PICO.html"><div class="eyebrow">CVPR 2026 · 新版模板</div><h2>PICO</h2><p>实用化学习式压缩里，究竟什么在起作用</p><p>系统性消融 / 感知与复杂度权衡 / 部署现实</p><span class="meta">左英中对照 · 章节目录 + 五色批注 →</span></a><a class="card" href="PerQ.html"><div class="eyebrow">arXiv 2610.27374 · 新版模板</div><h2>PerQ</h2><p>把感知重建当作有界支撑的逆生成建模</p><p>量化误差补偿 / 单模型多码率 / 保真与感知兼顾</p><span class="meta">左英中对照 · 章节目录 + 五色批注 →</span></a><a class="card" href="comparison.html"><div class="eyebrow">横向对比 · 表格</div><h2>三篇横向对比</h2><p>同一个表格里对齐三篇的码率、指标与复杂度</p><p>码率区间 / 评测协议 / 编解码开销 / 适用场景</p><span class="meta">两页表格 · 读完三篇后看 →</span></a></div><p class="note">建议读法：先 AEIC（超低码率 + 浅编码器）→ PICO（实用化到底什么在起作用）→ PerQ（量化误差补偿）→ 最后看横向对比表。这三篇与上面五篇的问题意识不同，前置假设、评测协议也不完全一致，跨组比较时请注意。</p><p class="footer">阅读重点：语义从哪里来、是否进入码流、监督哪个表示、训练与推理分别增加什么成本、评测协议是否一致。</p></main></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文库 · Lymochi</title>
+<meta name="description" content="图像压缩方向的论文库：每篇论文给出逐句精读、双栏批注与会议中英对照等不同读法。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Lora:ital,wght@0,400;0,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#23323c;
+    --muted:#69747a;
+    --accent:#19636a;
+    --line:#dce3df;
+    --paper:#f7f6f2;
+    --sans:"IBM Plex Sans","Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
+    --serif:"Lora",Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .shell{max-width:900px;margin:auto;padding:clamp(28px,5vw,48px) clamp(16px,4vw,24px) 80px}
+
+  .back{font-size:12px;letter-spacing:.1em;font-weight:600;color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+  .back:hover{border-bottom-color:var(--accent)}
+
+  header.top{margin-top:clamp(26px,4vw,40px);padding-bottom:clamp(20px,3vw,30px);border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:11.5px;letter-spacing:.16em;font-weight:600;color:var(--accent);text-transform:uppercase}
+  h1{
+    font-family:var(--serif);font-size:clamp(30px,5vw,42px);font-weight:500;
+    line-height:1.15;margin:14px 0 12px;letter-spacing:-.01em;
+  }
+  .lead{color:var(--muted);font-size:14px;margin:0;max-width:640px}
+
+  .legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:12px;color:var(--muted)}
+  .legend b{color:var(--ink);font-weight:600}
+
+  .group{margin-top:clamp(28px,4vw,40px)}
+  .group > h2{
+    font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+    font-weight:600;margin:0 0 12px;
+  }
+
+  .list{display:grid;gap:12px}
+  .item{
+    background:#fff;border:1px solid var(--line);border-radius:8px;
+    padding:20px 22px;transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+  }
+  .item:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:0 10px 24px -18px rgba(25,99,106,.55)}
+  .meta{font-size:11.5px;letter-spacing:.06em;color:var(--accent);font-weight:600}
+  .meta span{color:var(--muted);font-weight:500}
+  .zh{font-size:17.5px;font-weight:600;margin:6px 0 3px;line-height:1.45;letter-spacing:.01em}
+  .en{font-size:12.5px;color:var(--muted);font-family:var(--serif);line-height:1.5;margin:0}
+
+  .vers{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .vers a{
+    display:inline-flex;align-items:baseline;gap:6px;
+    padding:5px 11px;border:1px solid var(--line);border-radius:999px;
+    font-size:12px;color:var(--ink);text-decoration:none;background:#fcfcfb;
+    transition:border-color .18s ease,color .18s ease,background-color .18s ease;
+  }
+  .vers a b{font-weight:600;color:var(--accent)}
+  .vers a i{font-style:normal;color:var(--muted);font-size:11px}
+  .vers a:hover{border-color:var(--accent);background:#f4f8f7}
+  .vers a:hover i{color:var(--ink)}
+
+  .aside{margin-top:clamp(30px,5vw,44px);padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+  .aside a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+  .aside a:hover{border-bottom-color:var(--accent)}
+
+  footer{margin-top:36px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  footer a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+  @media (max-width:600px){
+    .item{padding:17px 16px}
+    .zh{font-size:16px}
+    .vers a{padding:5px 10px}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <a class="back" href="../">← LYMOCHI 主页</a>
+
+  <header class="top">
+    <div class="eyebrow">Papers · 14 篇</div>
+    <h1>论文库</h1>
+    <p class="lead">同一个方向、同一批论文，按读法拆成不同版本。每篇论文一张卡，卡里给出它的全部版本。</p>
+    <div class="legend">
+      <span><b>逐句精读</b> · 句子级英中对照</span>
+      <span><b>双栏批注</b> · 左原文 / 右批注</span>
+      <span><b>会议对照</b> · 逐段或短句对照</span>
+    </div>
+  </header>
+
+  <section class="group">
+    <h2>2026</h2>
+    <div class="list">
+
+      <article class="item">
+        <div class="meta">CVPR 2026 <span>· 3 个版本</span></div>
+        <h2 class="zh">面向统一人类感知与机器理解的词元流引导压缩框架</h2>
+        <p class="en">Towards Unified Human Perception and Machine Understanding: Token Flow Guided Compression Framework</p>
+        <div class="vers">
+          <a href="02_TFGC_CVPR2026_Study.html"><b>逐句精读</b><i>句子级对照</i></a>
+          <a href="11_TFGC_CVPR2026_Annotated.html"><b>双栏批注</b><i>左原文 / 右批注</i></a>
+          <a href="../meeting/tfgc.html"><b>会议对照</b><i>短句</i></a>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="meta">CVPR 2026 <span>· 3 个版本</span></div>
+        <h2 class="zh">用于高效图像压缩的对齐扩散 Transformer</h2>
+        <p class="en">DiT-IC: Aligned Diffusion Transformer for Efficient Image Compression</p>
+        <div class="vers">
+          <a href="03_DiT-IC_CVPR2026_Study.html"><b>逐句精读</b><i>句子级对照</i></a>
+          <a href="09_DiT-IC_CVPR2026_Annotated.html"><b>双栏批注</b><i>左原文 / 右批注</i></a>
+          <a href="../meeting/dit-ic.html"><b>会议对照</b><i>逐段</i></a>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="meta">ICLR 2026 <span>· 2 个版本</span></div>
+        <h2 class="zh">基于自回归的渐进编码：面向超低码率图像压缩</h2>
+        <p class="en">Autoregressive-Based Progressive Coding for Ultra-Low Bitrate Image Compression</p>
+        <div class="vers">
+          <a href="10_ARPC_ICLR2026_Annotated.html"><b>双栏批注</b><i>左原文 / 右批注</i></a>
+          <a href="../meeting/arpc.html"><b>会议对照</b><i>逐段</i></a>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="meta">CVPR 2026 <span>· 1 个版本</span></div>
+        <h2 class="zh">基于浅层编码器的超低码率感知图像压缩</h2>
+        <p class="en">Ultra-Low Bitrate Perceptual Image Compression with Shallow Encoder</p>
+        <div class="vers">
+          <a href="AEIC.html"><b>双栏批注</b><i>左原文 / 右批注</i></a>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="meta">CVPR 2026 <span>· 1 个版本</span></div>
+        <h2 class="zh">实用化学习式图像压缩中真正重要的因素</h2>
+        <p class="en">What Matters in Practical Learned Image Compression</p>
+        <div class="vers">
+          <a href="PICO.html"><b>双栏批注</b><i>左原文 / 右批注</i></a>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="meta">CVPR 2026 <span>· 1 个版本</span></div>
+        <h2 class="zh">内容自适应的扩散生成式图像压缩</h2>
+        <p class="en">CADC: Content Adaptive Diffusion-Based Generative Image Compression</p>
+        <div class="vers">
+          <a href="04_CADC_CVPR2026_Study.html"><b>逐句精读</b><i>句子级对照</i></a>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="meta">CVPR 2026 <span>· 1 个版本</span></div>
+        <h2 class="zh">面向图像压缩的扩散基础模型</h2>
+        <p class="en">CoD: A Diffusion Foundation Model for Image Compression</p>
+        <div class="vers">
+          <a href="05_CoD_CVPR2026_Study.html"><b>逐句精读</b><i>句子级对照</i></a>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="meta">arXiv 2026 <span>· 2 个版本</span></div>
+        <h2 class="zh">通过量化误差补偿的神经图像压缩逆向生成建模</h2>
+        <p class="en">PerQ: Inverse Generative Modeling for Neural Image Compression via Quantization Error Compensation</p>
+        <div class="vers">
+          <a href="PerQ.html"><b>双栏批注</b><i>左原文 / 右批注</i></a>
+          <a href="comparison.html"><b>横向对比</b><i>三篇同表</i></a>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="meta">arXiv 2026 <span>· 1 个版本</span></div>
+        <h2 class="zh">面向极低码率图像压缩的残差感知自回归编码</h2>
+        <p class="en">ResARC: Residual-Aware AutoRegressive Coding for Ultra-Low Bitrate Image Compression</p>
+        <div class="vers">
+          <a href="../meeting/resarc.html"><b>会议对照</b><i>短句</i></a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="group">
+    <h2>2025</h2>
+    <div class="list">
+
+      <article class="item">
+        <div class="meta">NeurIPS 2025 <span>· 1 个版本</span></div>
+        <h2 class="zh">基于语义蒸馏的单步扩散图像压缩</h2>
+        <p class="en">One-Step Diffusion-Based Image Compression with Semantic Distillation</p>
+        <div class="vers">
+          <a href="01_OneDC_NeurIPS2025_arXiv_Study.html"><b>逐句精读</b><i>句子级对照</i></a>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="meta">ICML 2025 TokShop <span>· 1 个版本</span></div>
+        <h2 class="zh">图像 tokenizer 遇上质量可控压缩</h2>
+        <p class="en">One-D-Piece: Image Tokenizer Meets Quality-Controllable Compression</p>
+        <div class="vers">
+          <a href="08_One-D-Piece_ICML2025_Annotated.html"><b>双栏批注</b><i>左原文 / 右批注</i></a>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="meta">ICCV 2025 <span>· 1 个版本</span></div>
+        <h2 class="zh">面向极低码率图像压缩的单步扩散适配</h2>
+        <p class="en">StableCodec: Taming One-Step Diffusion for Extreme Image Compression</p>
+        <div class="vers">
+          <a href="06_StableCodec_ICCV2025_Study.html"><b>逐句精读</b><i>句子级对照</i></a>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="meta">ICCV 2025 <span>· 1 个版本</span></div>
+        <h2 class="zh">用于有损神经图像压缩的信息论正则项</h2>
+        <p class="en">An Information-Theoretic Regularizer for Lossy Neural Image Compression</p>
+        <div class="vers">
+          <a href="07_Information_Theoretic_Regularizer_ICCV2025_Study.html"><b>逐句精读</b><i>句子级对照</i></a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="group">
+    <h2>2024</h2>
+    <div class="list">
+
+      <article class="item">
+        <div class="meta">NeurIPS 2024 <span>· 1 个版本</span></div>
+        <h2 class="zh">一张图只值 32 个 token：用于重建与生成的 1D 图像 tokenizer</h2>
+        <p class="en">An Image is Worth 32 Tokens for Reconstruction and Generation</p>
+        <div class="vers">
+          <a href="12_TiTok_NeurIPS2024_Annotated.html"><b>双栏批注</b><i>左原文 / 右批注</i></a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <p class="aside">
+    AEIC / PICO / PerQ 三篇另外整理了一张 <a href="comparison.html">横向对比表</a>：码率区间、评测协议与编解码开销放在同一把尺子上。
+  </p>
+
+  <footer>
+    <span>© 2026 Lymochi</span>
+    <a href="../">返回主页</a>
+  </footer>
+
+</div>
+</body>
+</html>
