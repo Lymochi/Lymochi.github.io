@@ -52,9 +52,17 @@
     padding:20px 22px;transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;
   }
   .item:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:0 10px 24px -18px rgba(25,99,106,.55)}
-  .meta{font-size:11.5px;letter-spacing:.06em;color:var(--accent);font-weight:600}
-  .meta span{color:var(--muted);font-weight:500}
-  .zh{font-size:17.5px;font-weight:600;margin:6px 0 3px;line-height:1.45;letter-spacing:.01em}
+
+  .meta{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;font-size:11.5px;letter-spacing:.04em;color:var(--muted)}
+  .abbr{
+    font-family:var(--serif);font-size:12.5px;font-weight:600;letter-spacing:.02em;
+    color:var(--accent);background:#eef4f3;border:1px solid #d9e6e4;border-radius:4px;
+    padding:1px 7px;line-height:1.6;
+  }
+  .venue{font-weight:600;color:var(--ink)}
+  .count{color:var(--muted)}
+
+  .zh{font-size:17.5px;font-weight:600;margin:9px 0 3px;line-height:1.45;letter-spacing:.01em}
   .en{font-size:12.5px;color:var(--muted);font-family:var(--serif);line-height:1.5;margin:0}
 
   .vers{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
@@ -103,153 +111,102 @@
   <section class="group">
     <h2>2026</h2>
     <div class="list">
-
       <article class="item">
-        <div class="meta">CVPR 2026 <span>· 3 个版本</span></div>
+        <div class="meta"><span class="abbr">TFGC</span><span class="venue">CVPR 2026</span><span class="count">3 个版本</span></div>
         <h2 class="zh">面向统一人类感知与机器理解的词元流引导压缩框架</h2>
         <p class="en">Towards Unified Human Perception and Machine Understanding: Token Flow Guided Compression Framework</p>
-        <div class="vers">
-          <a href="02_TFGC_CVPR2026_Study.html"><b>逐句精读</b><i>句子级对照</i></a>
-          <a href="11_TFGC_CVPR2026_Annotated.html"><b>双栏批注</b><i>左原文 / 右批注</i></a>
-          <a href="meeting/tfgc.html"><b>会议对照</b><i>短句</i></a>
-        </div>
+        <div class="vers"><a href="02_TFGC_CVPR2026_Study.html"><b>逐句精读</b><i>句子级对照</i></a><a href="11_TFGC_CVPR2026_Annotated.html"><b>双栏批注</b><i>左原文 / 右批注</i></a><a href="meeting/tfgc.html"><b>会议对照</b><i>短句</i></a></div>
       </article>
-
       <article class="item">
-        <div class="meta">CVPR 2026 <span>· 3 个版本</span></div>
+        <div class="meta"><span class="abbr">DiT-IC</span><span class="venue">CVPR 2026</span><span class="count">3 个版本</span></div>
         <h2 class="zh">用于高效图像压缩的对齐扩散 Transformer</h2>
-        <p class="en">DiT-IC: Aligned Diffusion Transformer for Efficient Image Compression</p>
-        <div class="vers">
-          <a href="03_DiT-IC_CVPR2026_Study.html"><b>逐句精读</b><i>句子级对照</i></a>
-          <a href="09_DiT-IC_CVPR2026_Annotated.html"><b>双栏批注</b><i>左原文 / 右批注</i></a>
-          <a href="meeting/dit-ic.html"><b>会议对照</b><i>逐段</i></a>
-        </div>
+        <p class="en">Aligned Diffusion Transformer for Efficient Image Compression</p>
+        <div class="vers"><a href="03_DiT-IC_CVPR2026_Study.html"><b>逐句精读</b><i>句子级对照</i></a><a href="09_DiT-IC_CVPR2026_Annotated.html"><b>双栏批注</b><i>左原文 / 右批注</i></a><a href="meeting/dit-ic.html"><b>会议对照</b><i>逐段</i></a></div>
       </article>
-
       <article class="item">
-        <div class="meta">ICLR 2026 <span>· 2 个版本</span></div>
+        <div class="meta"><span class="abbr">ARPC</span><span class="venue">ICLR 2026</span><span class="count">2 个版本</span></div>
         <h2 class="zh">基于自回归的渐进编码：面向超低码率图像压缩</h2>
         <p class="en">Autoregressive-Based Progressive Coding for Ultra-Low Bitrate Image Compression</p>
-        <div class="vers">
-          <a href="10_ARPC_ICLR2026_Annotated.html"><b>双栏批注</b><i>左原文 / 右批注</i></a>
-          <a href="meeting/arpc.html"><b>会议对照</b><i>逐段</i></a>
-        </div>
+        <div class="vers"><a href="10_ARPC_ICLR2026_Annotated.html"><b>双栏批注</b><i>左原文 / 右批注</i></a><a href="meeting/arpc.html"><b>会议对照</b><i>逐段</i></a></div>
       </article>
-
       <article class="item">
-        <div class="meta">CVPR 2026 <span>· 1 个版本</span></div>
+        <div class="meta"><span class="abbr">AEIC</span><span class="venue">CVPR 2026</span></div>
         <h2 class="zh">基于浅层编码器的超低码率感知图像压缩</h2>
         <p class="en">Ultra-Low Bitrate Perceptual Image Compression with Shallow Encoder</p>
-        <div class="vers">
-          <a href="AEIC.html"><b>双栏批注</b><i>左原文 / 右批注</i></a>
-        </div>
+        <div class="vers"><a href="AEIC.html"><b>双栏批注</b><i>左原文 / 右批注</i></a></div>
       </article>
-
       <article class="item">
-        <div class="meta">CVPR 2026 <span>· 1 个版本</span></div>
+        <div class="meta"><span class="abbr">PICO</span><span class="venue">CVPR 2026</span></div>
         <h2 class="zh">实用化学习式图像压缩中真正重要的因素</h2>
         <p class="en">What Matters in Practical Learned Image Compression</p>
-        <div class="vers">
-          <a href="PICO.html"><b>双栏批注</b><i>左原文 / 右批注</i></a>
-        </div>
+        <div class="vers"><a href="PICO.html"><b>双栏批注</b><i>左原文 / 右批注</i></a></div>
       </article>
-
       <article class="item">
-        <div class="meta">CVPR 2026 <span>· 1 个版本</span></div>
+        <div class="meta"><span class="abbr">CADC</span><span class="venue">CVPR 2026</span></div>
         <h2 class="zh">内容自适应的扩散生成式图像压缩</h2>
-        <p class="en">CADC: Content Adaptive Diffusion-Based Generative Image Compression</p>
-        <div class="vers">
-          <a href="04_CADC_CVPR2026_Study.html"><b>逐句精读</b><i>句子级对照</i></a>
-        </div>
+        <p class="en">Content Adaptive Diffusion-Based Generative Image Compression</p>
+        <div class="vers"><a href="04_CADC_CVPR2026_Study.html"><b>逐句精读</b><i>句子级对照</i></a></div>
       </article>
-
       <article class="item">
-        <div class="meta">CVPR 2026 <span>· 1 个版本</span></div>
+        <div class="meta"><span class="abbr">CoD</span><span class="venue">CVPR 2026</span></div>
         <h2 class="zh">面向图像压缩的扩散基础模型</h2>
-        <p class="en">CoD: A Diffusion Foundation Model for Image Compression</p>
-        <div class="vers">
-          <a href="05_CoD_CVPR2026_Study.html"><b>逐句精读</b><i>句子级对照</i></a>
-        </div>
+        <p class="en">A Diffusion Foundation Model for Image Compression</p>
+        <div class="vers"><a href="05_CoD_CVPR2026_Study.html"><b>逐句精读</b><i>句子级对照</i></a></div>
       </article>
-
       <article class="item">
-        <div class="meta">arXiv 2026 <span>· 2 个版本</span></div>
+        <div class="meta"><span class="abbr">PerQ</span><span class="venue">arXiv 2026</span><span class="count">2 个版本</span></div>
         <h2 class="zh">通过量化误差补偿的神经图像压缩逆向生成建模</h2>
-        <p class="en">PerQ: Inverse Generative Modeling for Neural Image Compression via Quantization Error Compensation</p>
-        <div class="vers">
-          <a href="PerQ.html"><b>双栏批注</b><i>左原文 / 右批注</i></a>
-          <a href="comparison.html"><b>横向对比</b><i>三篇同表</i></a>
-        </div>
+        <p class="en">Inverse Generative Modeling for Neural Image Compression via Quantization Error Compensation</p>
+        <div class="vers"><a href="PerQ.html"><b>双栏批注</b><i>左原文 / 右批注</i></a><a href="comparison.html"><b>横向对比</b><i>三篇同表</i></a></div>
       </article>
-
       <article class="item">
-        <div class="meta">arXiv 2026 <span>· 1 个版本</span></div>
+        <div class="meta"><span class="abbr">ResARC</span><span class="venue">arXiv 2026</span></div>
         <h2 class="zh">面向极低码率图像压缩的残差感知自回归编码</h2>
-        <p class="en">ResARC: Residual-Aware AutoRegressive Coding for Ultra-Low Bitrate Image Compression</p>
-        <div class="vers">
-          <a href="meeting/resarc.html"><b>会议对照</b><i>短句</i></a>
-        </div>
+        <p class="en">Residual-Aware AutoRegressive Coding for Ultra-Low Bitrate Image Compression</p>
+        <div class="vers"><a href="meeting/resarc.html"><b>会议对照</b><i>短句</i></a></div>
       </article>
-
     </div>
   </section>
 
   <section class="group">
     <h2>2025</h2>
     <div class="list">
-
       <article class="item">
-        <div class="meta">NeurIPS 2025 <span>· 1 个版本</span></div>
+        <div class="meta"><span class="abbr">OneDC</span><span class="venue">NeurIPS 2025</span></div>
         <h2 class="zh">基于语义蒸馏的单步扩散图像压缩</h2>
         <p class="en">One-Step Diffusion-Based Image Compression with Semantic Distillation</p>
-        <div class="vers">
-          <a href="01_OneDC_NeurIPS2025_arXiv_Study.html"><b>逐句精读</b><i>句子级对照</i></a>
-        </div>
+        <div class="vers"><a href="01_OneDC_NeurIPS2025_arXiv_Study.html"><b>逐句精读</b><i>句子级对照</i></a></div>
       </article>
-
       <article class="item">
-        <div class="meta">ICML 2025 TokShop <span>· 1 个版本</span></div>
+        <div class="meta"><span class="abbr">One-D-Piece</span><span class="venue">ICML 2025 TokShop</span></div>
         <h2 class="zh">图像 tokenizer 遇上质量可控压缩</h2>
-        <p class="en">One-D-Piece: Image Tokenizer Meets Quality-Controllable Compression</p>
-        <div class="vers">
-          <a href="08_One-D-Piece_ICML2025_Annotated.html"><b>双栏批注</b><i>左原文 / 右批注</i></a>
-        </div>
+        <p class="en">Image Tokenizer Meets Quality-Controllable Compression</p>
+        <div class="vers"><a href="08_One-D-Piece_ICML2025_Annotated.html"><b>双栏批注</b><i>左原文 / 右批注</i></a></div>
       </article>
-
       <article class="item">
-        <div class="meta">ICCV 2025 <span>· 1 个版本</span></div>
+        <div class="meta"><span class="abbr">StableCodec</span><span class="venue">ICCV 2025</span></div>
         <h2 class="zh">面向极低码率图像压缩的单步扩散适配</h2>
-        <p class="en">StableCodec: Taming One-Step Diffusion for Extreme Image Compression</p>
-        <div class="vers">
-          <a href="06_StableCodec_ICCV2025_Study.html"><b>逐句精读</b><i>句子级对照</i></a>
-        </div>
+        <p class="en">Taming One-Step Diffusion for Extreme Image Compression</p>
+        <div class="vers"><a href="06_StableCodec_ICCV2025_Study.html"><b>逐句精读</b><i>句子级对照</i></a></div>
       </article>
-
       <article class="item">
-        <div class="meta">ICCV 2025 <span>· 1 个版本</span></div>
+        <div class="meta"><span class="abbr">IT-Regularizer</span><span class="venue">ICCV 2025</span></div>
         <h2 class="zh">用于有损神经图像压缩的信息论正则项</h2>
         <p class="en">An Information-Theoretic Regularizer for Lossy Neural Image Compression</p>
-        <div class="vers">
-          <a href="07_Information_Theoretic_Regularizer_ICCV2025_Study.html"><b>逐句精读</b><i>句子级对照</i></a>
-        </div>
+        <div class="vers"><a href="07_Information_Theoretic_Regularizer_ICCV2025_Study.html"><b>逐句精读</b><i>句子级对照</i></a></div>
       </article>
-
     </div>
   </section>
 
   <section class="group">
     <h2>2024</h2>
     <div class="list">
-
       <article class="item">
-        <div class="meta">NeurIPS 2024 <span>· 1 个版本</span></div>
+        <div class="meta"><span class="abbr">TiTok</span><span class="venue">NeurIPS 2024</span></div>
         <h2 class="zh">一张图只值 32 个 token：用于重建与生成的 1D 图像 tokenizer</h2>
         <p class="en">An Image is Worth 32 Tokens for Reconstruction and Generation</p>
-        <div class="vers">
-          <a href="12_TiTok_NeurIPS2024_Annotated.html"><b>双栏批注</b><i>左原文 / 右批注</i></a>
-        </div>
+        <div class="vers"><a href="12_TiTok_NeurIPS2024_Annotated.html"><b>双栏批注</b><i>左原文 / 右批注</i></a></div>
       </article>
-
     </div>
   </section>
 
