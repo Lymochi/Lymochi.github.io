@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>开题文献 · 中英对照简洁版</title><style>:root {
+  color-scheme: light;
+  --paper: #fcfcfa;
+  --ink: #24272b;
+  --muted: #555e68;
+  --line: #dde0e3;
+  --translation: #f1f2f3;
+  font-family: Georgia, "Noto Serif SC", "Songti SC", "SimSun", serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.wrap { width: min(100% - 48px, 54rem); margin-inline: auto; }
+header { border-bottom: 1px solid var(--line); padding-block: 1.25rem 1.4rem; }
+header a, details, .papers, figcaption, .eq-label, .heading-en {
+  font-family: system-ui, "Microsoft YaHei", sans-serif;
+}
+a { color: #244c70; text-underline-offset: .18em; }
+h1 { font-size: clamp(1.5rem, 4vw, 2.3rem); line-height: 1.27; margin: .8rem 0 0; }
+.subtitle { font-size: 1.02rem; color: var(--muted); margin: .5rem 0 0; }
+details { font-size: .9rem; color: var(--muted); margin-top: 1rem; }
+summary { cursor: pointer; width: fit-content; }
+.chapter-links { display: flex; flex-wrap: wrap; gap: .55em 1.1em; margin-block: .65rem 0; padding: 0; list-style: none; }
+.chapter-links a { display: inline-block; max-width: 26rem; }
+main { padding-block: .65rem 4rem; }
+h2, h3, h4, h5 { margin: 2.15rem 0 1rem; line-height: 1.35; scroll-margin-top: 1rem; }
+h2 { border-bottom: 1px solid var(--line); padding-bottom: .5rem; font-size: 1.42rem; }
+h3 { font-size: 1.18rem; }
+h4, h5 { font-size: 1.05rem; }
+.heading-en { display: block; font-weight: 500; font-size: .7em; color: var(--muted); margin-top: .22em; }
+.pair { margin-block: 1.2rem 1.7rem; }
+.original, .translation, .author-abstract {
+  margin: 0;
+  font-size: 1.04rem;
+  line-height: 1.78;
+  overflow-wrap: anywhere;
+}
+.translation { margin-top: .55rem; background: var(--translation); padding: .6rem .9rem; border-radius: .25rem; }
+.translation:lang(zh-CN) { font-family: "Noto Serif SC", "Songti SC", "SimSun", system-ui, serif; }
+.pair .study-joined-part + .study-joined-part { margin-top: .35em; }
+.pair p { margin: 0; }
+pre { overflow: auto; max-width: 100%; margin: .35rem 0; white-space: pre-wrap; font-size: .88em; }
+figure { margin: 1.75rem 0; }
+figure img, .equation img { display: block; max-width: 100%; height: auto; margin: auto; }
+.image-button { display: block; width: fit-content; max-width: 100%; padding: 0; border: 0; background: transparent; margin: auto; cursor: zoom-in; }
+.image-button:focus-visible, summary:focus-visible { outline: 2px solid #244c70; outline-offset: 4px; }
+figcaption { width: min(100%, 48rem); margin: .75rem auto 0; color: var(--muted); font-size: .86rem; line-height: 1.65; overflow-wrap: anywhere; }
+figcaption p { margin: .15rem 0; }
+.equation { margin: 1.3rem 0; overflow-x: auto; padding-block: .35rem; text-align: center; }
+.equation math { margin-inline: auto; }
+.inline-math { display: inline-block; vertical-align: middle; max-width: 100%; overflow-x: auto; }
+.eq-label { margin: .3rem 0 0; font-size: .8rem; color: var(--muted); }
+dialog { width: min(96vw, 100rem); max-height: 92vh; padding: .4rem; border: 1px solid var(--line); border-radius: .4rem; background: white; }
+dialog::backdrop { background: #101820d9; }
+dialog .image-area { margin: 0; overflow: auto; }
+dialog img { display: block; margin: 0 auto; max-width: none; }
+dialog form { position: sticky; top: 0; display: flex; justify-content: flex-end; margin: 0; }
+dialog form button { font: .86rem system-ui, sans-serif; border: 1px solid var(--line); border-radius: .25rem; background: white; padding: .38rem .7rem; cursor: pointer; }
+.papers { padding-inline-start: 2rem; font-size: .95rem; }
+.papers li { padding-block: .65rem; border-bottom: 1px solid var(--line); }
+.papers a { overflow-wrap: anywhere; }
+.papers small { display: block; margin-top: .15em; color: var(--muted); line-height: 1.45; }
+@media (max-width: 520px) {
+  .wrap { width: calc(100% - 30px); }
+  .original, .translation, .author-abstract { font-size: 1rem; }
+  .translation { padding-inline: .65rem; }
+}
+@media print {
+  header > .wrap > a, details, dialog { display: none; }
+  .wrap { width: 100%; }
+  .translation { border-left: 2px solid #999; }
+  figure, .equation { break-inside: avoid; }
+}
+</style></head><body><header><div class="wrap"><a href="../">← LYMOCHI 主页</a><h1>开题文献 · 中英对照简洁版</h1></div></header><main class="wrap"><ol class="papers"><li><a href="HTML/01-Survey.html">极低比特率图像压缩技术综述</a></li><li><a href="HTML/02-HiFiC.html">高保真生成式图像压缩</a><small lang="en">High-Fidelity Generative Image Compression</small></li><li><a href="HTML/03-Conceptual-Compression.html">基于深度结构与纹理合成的概念压缩</a><small lang="en">Conceptual Compression via Deep Structure and Texture Synthesis</small></li><li><a href="HTML/04-PerCo.html">面向极低码率真实感重建的图像压缩</a><small lang="en">Towards Image Compression with Perfect Realism at Ultra-Low Bitrates</small></li><li><a href="HTML/05-GLC.html">用于极低码率图像压缩的生成式潜变量编码</a><small lang="en">Generative Latent Coding for Ultra-Low Bitrate Image Compression</small></li><li><a href="HTML/06-CorrDiff.html">利用特权端到端解码器校正扩散式感知图像压缩</a><small lang="en">Correcting Diffusion-Based Perceptual Image Compression with Privileged End-to-End Decoder</small></li><li><a href="HTML/07-EGIC.html">语义分割引导的增强低码率生成式图像压缩</a><small lang="en">EGIC: Enhanced Low-Bit-Rate Generative Image Compression Guided by Semantic Segmentation</small></li><li><a href="HTML/08-ResULIC.html">基于语义残差编码与压缩感知扩散的超低码率图像压缩</a><small lang="en">Ultra Lowrate Image Compression with Semantic Residual Coding and Compression-aware Diffusion</small></li><li><a href="HTML/09-StableCodec.html">StableCodec：用于极低码率图像压缩的单步扩散</a><small lang="en">StableCodec: Taming One-Step Diffusion for Extreme Image Compression</small></li><li><a href="HTML/10-OSCAR.html">支持多码率的单步扩散编解码器</a><small lang="en">OSCAR: One-Step Diffusion Codec Across Multiple Bit-rates</small></li><li><a href="HTML/11-DiT-IC.html">面向高效图像压缩的对齐式扩散 Transformer</a><small lang="en">DiT-IC: Aligned Diffusion Transformer for Efficient Image Compression</small></li><li><a href="HTML/12-ARPC.html">基于自回归的超低码率渐进式图像编码</a><small lang="en">Autoregressive-based Progressive Coding for Ultra-Low Bitrate Image Compression</small></li><li><a href="HTML/13-SSSIC.html">基于学习式结构表征的语义到信号可伸缩图像编码</a><small lang="en">SSSIC: Semantics-to-Signal Scalable Image Coding With Learned Structural Representations</small></li><li><a href="HTML/14-Scalable-IC.html">面向人眼与机器的可伸缩图像编码</a><small lang="en">Scalable Image Coding for Humans and Machines</small></li><li><a href="HTML/15-TransTIC.html">从人眼感知到机器感知的 Transformer 图像编解码器迁移</a><small lang="en">TransTIC: Transferring Transformer-based Image Compression from Human Perception to Machine Perception</small></li><li><a href="HTML/16-DMTUIC.html">面向人眼感知与多种视觉任务的统一图像压缩</a><small lang="en">A Unified Image Compression Method for Human Perception and Multiple Vision Tasks</small></li><li><a href="HTML/17-Adapt-ICMH.html">基于空间–频率适配的人机视觉图像压缩</a><small lang="en">Image Compression for Machine and Human Vision with Spatial-Frequency Adaptation</small></li><li><a href="HTML/18-UG-ICM.html">使用 CLIP 监督统一人眼感知与可泛化机器分析的图像编码</a><small lang="en">Unified Coding for Both Human Perception and Generalized Machine Analytics with CLIP Supervision</small></li><li><a href="HTML/19-Diff-ICMH.html">以生成先验协调人眼与机器视觉的图像压缩</a><small lang="en">Diff-ICMH: Harmonizing Machine and Human Vision in Image Compression with Generative Prior</small></li><li><a href="HTML/20-Generic-Features.html">面向人眼与机器视觉的通用特征提取与压缩</a><small lang="en">Generic feature extraction and compression for human and machine-oriented vision</small></li><li><a href="HTML/21-Semantic-Layer.html">解码增强与语义感知的人机分层图像压缩</a><small lang="en">Decoder-enhanced and semantic-aware layered image compression for human and machine</small></li><li><a href="HTML/22-TFGC.html">面向人眼感知与机器理解的词元流引导压缩框架</a><small lang="en">Towards Unified Human Perception and Machine Understanding: Token Flow Guided Compression Framework</small></li><li><a href="HTML/23-End-to-End.html">端到端优化的图像压缩</a><small lang="en">End-to-end Optimized Image Compression</small></li><li><a href="HTML/24-Scale-Hyperprior.html">采用尺度超先验的变分图像压缩</a><small lang="en">Variational Image Compression with a Scale Hyperprior</small></li><li><a href="HTML/25-ELIC.html">基于非均匀分组与空域–通道上下文自适应编码的高效图像压缩</a><small lang="en">ELIC: Efficient Learned Image Compression with Unevenly Grouped Space-Channel Contextual Adaptive Coding</small></li><li><a href="HTML/26-Perception-Distortion.html">感知–失真权衡</a><small lang="en">The Perception-Distortion Tradeoff</small></li><li><a href="HTML/27-LPIPS.html">深层特征为何能有效度量感知相似性</a><small lang="en">The Unreasonable Effectiveness of Deep Features as a Perceptual Metric</small></li></ol></main></body></html>
